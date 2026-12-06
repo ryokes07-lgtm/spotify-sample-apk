@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
+          java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -37,3 +37,4 @@ jobs:
         with:
           name: Spotify-Sample-APK
           path: source/android-auth-2.1.0/auth-sample/build/outputs/apk/debug/*.apk
+
