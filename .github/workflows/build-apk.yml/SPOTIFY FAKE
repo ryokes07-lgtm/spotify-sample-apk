@@ -1,0 +1,32 @@
+
+name: Build Spotify APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          mkdir source
+          unzip -q *.zip -d source
+          cd source/android-auth-2.1.0
+          chmod +x gradlew
+          ./gradlew :auth-sample:assembleDebug --no-daemon
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spotify-Sample-APK
+          path: source/android-auth-2.1.0/auth-sample/build/outputs/apk/debug/*.apk
